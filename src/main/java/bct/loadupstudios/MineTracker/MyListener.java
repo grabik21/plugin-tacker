@@ -117,11 +117,11 @@ public class MyListener implements Listener
 		if(!event.getPlayer().hasPermission("mt.bypass"))	//If the player is not bypassed (This works for perms or no perms)
 		{
 			//System.out.println("T2");
-			if(bVersion.contains("1.20") || bVersion.contains("1.19") || bVersion.contains("1.18") || bVersion.contains("1.17"))	//If the version is 1.17 or 1.18 (Has deepslate and ancient debris)
+			if(bVersion.contains("1.21") || bVersion.contains("1.20") || bVersion.contains("1.19") || bVersion.contains("1.18") || bVersion.contains("1.17"))	//If the version is 1.17 or 1.18 (Has deepslate and ancient debris)
 			{
 				//System.out.println("T3");
 				//If the Y value is below 32 and the user is using a iron or better pickaxe (why care if they wasted the ore!)
-				if((event.getPlayer().getLocation().getY() < 32) && (event.getPlayer().getInventory().getItemInMainHand().getType() == Material.NETHERITE_PICKAXE || event.getPlayer().getInventory().getItemInMainHand().getType() == Material.IRON_PICKAXE || event.getPlayer().getInventory().getItemInMainHand().getType() == Material.DIAMOND_PICKAXE))
+				if((event.getPlayer().getLocation().getY() < 32) && (event.getPlayer().getInventory().getItemInMainHand().getType() == Material.NETHERITE_PICKAXE || event.getPlayer().getInventory().getItemInMainHand().getType() == Material.DIAMOND_PICKAXE))
 				{
 					//System.out.println("T4");
 					if(event.getBlock() != null)	//If the block broke is not null (rare but it happens)
@@ -136,10 +136,6 @@ public class MyListener implements Listener
 								//If it is diamond, gold, emerald, or debris (deepslate too)
 								case DIAMOND_ORE:
 								case DEEPSLATE_DIAMOND_ORE:
-								case GOLD_ORE:
-								case DEEPSLATE_GOLD_ORE:
-								case EMERALD_ORE:
-								case DEEPSLATE_EMERALD_ORE:
 								case ANCIENT_DEBRIS:
 									//System.out.println("T7");
 									updateInformation(event.getBlock(), event.getPlayer());	//Update the player file
@@ -164,8 +160,6 @@ public class MyListener implements Listener
 							{
 								//If it is diamond, gold, emerald, or debris
 								case DIAMOND_ORE:
-								case GOLD_ORE:
-								case EMERALD_ORE:
 								case ANCIENT_DEBRIS:
 									updateInformation(event.getBlock(), event.getPlayer());	//Update the player file
 									break;
@@ -190,8 +184,6 @@ public class MyListener implements Listener
 							{
 								//If it is diamond, gold, or emerald
 								case DIAMOND_ORE:
-								case GOLD_ORE:
-								case EMERALD_ORE:
 									updateInformation(event.getBlock(), event.getPlayer());	//Update the player file
 									break;
 								default:
@@ -345,7 +337,7 @@ public class MyListener implements Listener
 							else if(((Integer.parseInt(Long.toString(timeSeconds))/60)/(oreCount)) < 2)	//If the time to ore count is less than 2 minutes (Ex 5 minutes for 2 ores is 2.5 and doesn't violate with 2.5 minutes per vien)
 							{
 								//Ping staff with notice
-								Bukkit.getPlayer(players[i].toString().substring(17, players[i].toString().length()-1)).sendMessage(ChatColor.translateAlternateColorCodes('&',"&cNotice: &b" + player.getName() + " &fhas mined &6" + oreCount + " veins &fin &c" + (Integer.parseInt(Long.toString(timeSeconds))/60) + " minutes!"));
+								Bukkit.getPlayer(players[i].toString().substring(17, players[i].toString().length()-1)).sendMessage(ChatColor.translateAlternateColorCodes('&',"&cВнимание: &b" + player.getName() + " &fдобыл &6" + oreCount + " блока &fза &c" + (Integer.parseInt(Long.toString(timeSeconds))/60) + " минут!"));
 							}
 						}
 					}
@@ -359,7 +351,7 @@ public class MyListener implements Listener
 				if(Bukkit.getPlayer(staffArray[i]) != null)	//If the staff player is online
 				{
 					//Create a text message
-					TextComponent msg = new TextComponent(ChatColor.translateAlternateColorCodes('&',"&a" + player.getName() + " &fhas mined a &b" + block.getType() + " &fblock. Click to &ateleport"));
+					TextComponent msg = new TextComponent(ChatColor.translateAlternateColorCodes('&',"&a" + player.getName() + " &fдобыл &b" + block.getType() + " &fблок. Клик для &ateleport"));
 					//Create a clickable event for the message
 					msg.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/mt tp " + staffArray[i] + " " + block.getLocation().getX() + " " + block.getLocation().getY() + " " + block.getLocation().getZ()  + " " + block.getWorld().getName()));
 					//Send the message to the staff member
@@ -390,7 +382,7 @@ public class MyListener implements Listener
 						else if(((Integer.parseInt(Long.toString(timeSeconds))/60)/(oreCount)) < 2)	//If the time to ore count is less than 2 minutes (Ex 5 minutes for 2 ores is 2.5 and doesn't violate with 2.5 minutes per vein)
 						{
 							//Ping staff with notice
-							Bukkit.getPlayer(staffArray[i]).sendMessage(ChatColor.translateAlternateColorCodes('&',"&cNotice: &b" + player.getName() + " &fhas mined &6" + oreCount + " veins &fin &c" + (Integer.parseInt(Long.toString(timeSeconds))/60) + " minutes!"));
+							Bukkit.getPlayer(staffArray[i]).sendMessage(ChatColor.translateAlternateColorCodes('&',"&cВнимание: &b" + player.getName() + " &fдобыл &6" + oreCount + " руды &fза &c" + (Integer.parseInt(Long.toString(timeSeconds))/60) + " минут!"));
 						}
 					}
 				}
